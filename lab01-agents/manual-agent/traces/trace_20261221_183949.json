@@ -1,0 +1,21 @@
+{
+  "goal": "Що таке SOLID?",
+  "stop_reason": "finish",
+  "steps": 1,
+  "llm_calls": 1,
+  "actions": 0,
+  "seconds": 0.86,
+  "final_answer": "SOLID — це абревіатура з п'яти принципів об'єктно-орієнтованого програмування та проектування, розроблених Робертом Мартіном: Single Responsibility Principle (SRP), Open/Closed Principle (OCP), Liskov Substitution Principle (LSP), Interface Segregation Principle (ISP) та Dependency Inversion Principle (DIP). Вони допомагають розробникам створювати більш зрозумілі, гнучкі та підтримні системи.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "finish",
+      "arguments": {
+        "answer": "SOLID — це абревіатура з п'яти принципів об'єктно-орієнтованого програмування та проектування, розроблених Робертом Мартіном: Single Responsibility Principle (SRP), Open/Closed Principle (OCP), Liskov Substitution Principle (LSP), Interface Segregation Principle (ISP) та Dependency Inversion Principle (DIP). Вони допомагають розробникам створювати більш зрозумілі, гнучкі та підтримні системи."
+      },
+      "decision_summary": "Надаю загальне визначення концепції SOLID як відповідь на запит без потреби у додаткових пошуках.",
+      "observation": null,
+      "seconds": 0.86
+    }
+  ]
+}

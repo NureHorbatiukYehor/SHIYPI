@@ -1,0 +1,10 @@
+[browser]
+gatherUsageStats = false       # не надсилати статистику використання
+
+[server]
+headless = true
+address = "localhost"          # доступ лише з цього комп'ютера
+maxUploadSize = 5              # МБ
+
+[client]
+toolbarMode = "viewer"         # без кнопки Deploy і меню розробника

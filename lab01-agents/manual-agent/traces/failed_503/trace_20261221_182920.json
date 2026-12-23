@@ -1,0 +1,21 @@
+{
+  "goal": "Що таке SOLID?",
+  "stop_reason": "finish",
+  "steps": 1,
+  "llm_calls": 1,
+  "actions": 0,
+  "seconds": 0.83,
+  "final_answer": "SOLID — це аббревіатура з п'яти принципів об'єктно-орієнтованого проєктування та програмування: S (Single Responsibility), O (Open/Closed), L (Liskov Substitution), I (Interface Segregation) та D (Dependency Inversion).",
+  "trace": [
+    {
+      "step": 1,
+      "action": "finish",
+      "arguments": {
+        "answer": "SOLID — це аббревіатура з п'яти принципів об'єктно-орієнтованого проєктування та програмування: S (Single Responsibility), O (Open/Closed), L (Liskov Substitution), I (Interface Segregation) та D (Dependency Inversion)."
+      },
+      "decision_summary": "Надаю загальне визначення SOLID без потреби звертатися до деталей конкретних принципів.",
+      "observation": null,
+      "seconds": 0.83
+    }
+  ]
+}

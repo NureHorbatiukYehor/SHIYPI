@@ -1,0 +1,18 @@
+$ uv run python -m eval.real_runs   # attempt 1, 2026-12-22 15:23:34
+team d7023a5619c0 approved calls=4 tokens=5842 32.46 s, gemini-3.5-flash-lite | Пацієнт може скасувати запис до лікаря не пізніше ніж за 24 
+team a1d420c63d0a approved calls=5 tokens=10676 33.92 s, gemini-3.5-flash-lite | Пацієнт переглядає вільні слоти лікаря на вибраний день. Пер
+team 972f950c2202 approved calls=4 tokens=7919 117.67 s, gemini-3.5-flash-lite | Система надсилає пацієнту SMS-нагадування про візит за 24 го
+team 19e130db0468 approved calls=6 tokens=8960 95.05 s, gemini-3.5-flash-lite | Пацієнт бронює вільний слот у розкладі лікаря. Два пацієнти 
+team ce3d4bb99814 approved calls=5 tokens=7673 55.07 s, gemini-3.5-flash-lite | Якщо один з двох екземплярів застосунку MedBook перестає від
+team 9876724eb4ae approved calls=11 tokens=20855 45.14 s, gemini-3.5-flash-lite | Користувач може відновити пароль за посиланням з листа. Поси
+ask aed0e88f60fe answered calls=2 tokens=1356 3.13 s, gemini-3.5-flash-lite | Скільки живе запис у кеші розкладу лікаря?
+ask 78a095f00119 answered calls=2 tokens=1530 3.47 s, gemini-3.5-flash-lite | Скільки разів MedBook повторює надсилання SMS-нагадування і 
+ask 7ea34d513c48 answered calls=2 tokens=1631 11.74 s, gemini-3.5-flash-lite | Чому бронювання слота не читає дані з кешу?
+ask eae89a6cbcdb answered calls=2 tokens=1532 13.42 s, gemini-3.5-flash-lite | Яку ціль доступності має MedBook і скільки простою вона допу
+ask e1c1cbfe494d answered calls=2 tokens=1488 12.95 s, gemini-3.5-flash-lite | Коли відкривається Circuit Breaker навколо SMS-шлюзу і коли 
+ask 31d74a564c7b answered calls=3 tokens=1269 2.07 s, gemini-3.5-flash-lite | Яку версію Kubernetes використовує команда?
+{'team': {'runs': 6, 'avg_calls': 5.833333333333333, 'avg_tokens': 10320.833333333334, 'avg_seconds': 63.218333333333334, 'positive_share': None, 'rated': 0, 'saved': 0, 'errors': 0}, 'ask': {'runs': 6, 'avg_calls': 2.1666666666666665, 'avg_tokens': 1467.6666666666667, 'avg_seconds': 7.796666666666667, 'positive_share': None, 'rated': 0, 'saved': 0, 'errors': 0}}
+[exit code 0]
+$ uv run python -m eval.real_runs   # re-export after UI runs, 2026-12-22 15:32:03
+{'team': {'runs': 7, 'avg_calls': 5.571428571428571, 'avg_tokens': 9854.142857142857, 'avg_seconds': 60.90857142857143, 'positive_share': None, 'rated': 0, 'saved': 0, 'errors': 0}, 'ask': {'runs': 7, 'avg_calls': 2.142857142857143, 'avg_tokens': 1471.2857142857142, 'avg_seconds': 6.905714285714285, 'positive_share': None, 'rated': 0, 'saved': 0, 'errors': 0}}
+[exit code 0]

@@ -1,0 +1,13 @@
+$ uv run python --version
+Python 3.12.16
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+$ uv pip show chromadb google-genai python-frontmatter | grep -E "^(Name|Version)"
+Name: chromadb
+Version: 1.5.9
+Name: google-genai
+Version: 3.12.0
+Name: python-frontmatter
+Version: 1.3.0
+$ git --version
+git version 2.53.0

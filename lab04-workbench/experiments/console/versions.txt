@@ -1,0 +1,15 @@
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+[exit code 0]
+
+$ uv run python --version
+Python 3.12.16
+[exit code 0]
+
+$ uv run python -c from importlib.metadata import version as v; [print(p, v(p)) for p in ("streamlit","google-adk","chromadb","pandas")]
+streamlit 1.69.0
+google-adk 2.17.1
+chromadb 1.5.9
+pandas 3.1.2
+[exit code 0]
+

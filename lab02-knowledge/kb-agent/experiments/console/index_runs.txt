@@ -1,0 +1,35 @@
+# a) початкова індексація
+$ uv run python -m kb.indexer
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+index: added 20, updated 0, unchanged 0, deleted 0, chunks written 100
+collection 'obsidian_kb': 100 chunks, embedding calls: 20, time: 10.5 s
+[exit 0]
+
+# b) повторний запуск без змін
+$ uv run python -m kb.indexer
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+index: added 0, updated 0, unchanged 20, deleted 0, chunks written 0
+collection 'obsidian_kb': 100 chunks, embedding calls: 0, time: 0.1 s
+[exit 0]
+
+# c) додано абзац у «Балансування навантаження.md»
+$ uv run python -m kb.indexer
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+index: added 0, updated 1, unchanged 19, deleted 0, chunks written 5
+collection 'obsidian_kb': 100 chunks, embedding calls: 1, time: 6.7 s
+[exit 0]
+
+# d1) нотатку ADR-004 тимчасово вилучено зі сховища
+$ uv run python -m kb.indexer
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+index: added 0, updated 0, unchanged 19, deleted 1, chunks written 0
+collection 'obsidian_kb': 95 chunks, embedding calls: 0, time: 0.1 s
+[exit 0]
+
+# d2) нотатку ADR-004 повернуто
+$ uv run python -m kb.indexer
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+index: added 1, updated 0, unchanged 19, deleted 0, chunks written 5
+collection 'obsidian_kb': 100 chunks, embedding calls: 1, time: 0.9 s
+[exit 0]
+

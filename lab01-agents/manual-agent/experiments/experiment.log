@@ -1,0 +1,1267 @@
+[17:56:54] manual type A attempt 1
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[17:57:57] manual type A attempt 2
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[17:59:13] manual type A attempt 3
+A r1: one-shot done, agent finish steps=2 calls=2 1.7s
+A r2: one-shot done, agent finish steps=2 calls=2 7.1s
+A r3: one-shot done, agent finish steps=2 calls=2 13.6s
+[18:00:44] manual type B attempt 1
+B r1: one-shot done, agent finish steps=3 calls=3 2.2s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:02:19] manual type B attempt 2
+B r1: one-shot done, agent finish steps=3 calls=3 2.2s
+B r2: one-shot done, agent finish steps=3 calls=3 11.3s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:04:38] manual type B attempt 3
+B r1: one-shot done, agent finish steps=3 calls=3 2.5s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:06:07] manual type B attempt 4
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:07:09] manual type B attempt 5
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:08:17] manual type B attempt 6
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:09:31] manual type C attempt 1
+C r1: one-shot done, agent finish steps=4 calls=4 13.8s
+C r2: one-shot done, agent finish steps=4 calls=4 6.7s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:12:01] manual type C attempt 2
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:13:05] manual type C attempt 3
+C r1: one-shot done, agent finish steps=4 calls=4 16.2s
+C r2: one-shot done, agent finish steps=4 calls=4 14.9s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:15:54] manual type C attempt 4
+C r1: one-shot done, agent finish steps=4 calls=4 7.0s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:17:19] manual type C attempt 5
+C r1: one-shot done, agent finish steps=4 calls=4 8.9s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:19:06] manual type C attempt 6
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:20:28] manual type D attempt 1
+D r1: one-shot done, agent finish steps=1 calls=1 1.1s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:22:01] manual type D attempt 2
+D r1: one-shot done, agent finish steps=1 calls=1 3.1s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:23:39] manual type D attempt 3
+D r1: one-shot done, agent finish steps=1 calls=1 13.1s
+D r2: one-shot done, agent finish steps=1 calls=1 0.9s
+D r3: one-shot done, agent finish steps=1 calls=1 0.9s
+[18:24:59] manual type E attempt 1
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:26:24] manual type E attempt 2
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:27:34] manual type E attempt 3
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:28:35] manual type E attempt 4
+E r1: one-shot done, agent finish steps=1 calls=1 1.0s
+E r2: one-shot done, agent finish steps=1 calls=1 0.8s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 51, in main
+    state = run_agent(query, verbose=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/loop.py", line 82, in run_agent
+    decision = decide(state.goal, state.observations, state.step, max_steps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/agent/reasoning.py", line 86, in get_decision
+    response = get_client().models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:30:38] manual type E attempt 5
+E r1: one-shot done, agent finish steps=1 calls=1 1.1s
+E r2: one-shot done, agent finish steps=1 calls=1 11.2s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:32:48] manual type E attempt 6
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[18:33:50] manual type F attempt 1
+F r1: one-shot done, agent finish steps=3 calls=3 12.5s
+Traceback (most recent call last):
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 67, in <module>
+    main()
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/experiment.py", line 43, in main
+    answer = one_shot_answer(query)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/baseline.py", line 7, in one_shot_answer
+    response = get_client().models.generate_content(model=MODEL, contents=goal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/home/egor/ai-agents/lab01-agents/manual-agent/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 218, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+B r1: one-shot done, agent finish steps=3 calls=3 5.2s
+B r2: one-shot done, agent finish steps=3 calls=3 16.6s
+B r3: one-shot done, agent finish steps=3 calls=3 10.1s
+C r1: one-shot done, agent finish steps=4 calls=4 12.3s
+C r2: one-shot done, agent finish steps=4 calls=4 9.3s
+C r3: one-shot done, agent finish steps=4 calls=4 3.1s
+E r1: one-shot done, agent finish steps=1 calls=1 0.8s
+E r2: one-shot done, agent finish steps=1 calls=1 0.9s
+E r3: one-shot done, agent finish steps=1 calls=1 0.9s
+F r1: one-shot done, agent finish steps=3 calls=3 2.2s
+F r2: one-shot done, agent finish steps=3 calls=3 9.6s
+F r3: one-shot done, agent finish steps=3 calls=3 9.6s
+retries per run: [0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1]

@@ -1,0 +1,17 @@
+$ uv run python experiment.py
+A oneshot  llm=1 emb=0 t=1.22s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+A rag      llm=1 emb=1 t=0.97s cit={'cited': 1, 'valid': 1, 'invalid': [], 'grounded': True} 
+A agent    llm=2 emb=1 t=2.43s cit={'cited': 1, 'valid': 1, 'invalid': [], 'grounded': True} 
+B oneshot  llm=1 emb=0 t=6.19s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+B rag      llm=1 emb=1 t=27.21s cit={'cited': 2, 'valid': 2, 'invalid': [], 'grounded': True} 
+B agent    llm=6 emb=2 t=34.68s cit={'cited': 10, 'valid': 10, 'invalid': [], 'grounded': True} 
+C oneshot  llm=1 emb=0 t=7.13s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+C rag      llm=1 emb=1 t=6.62s cit={'cited': 4, 'valid': 4, 'invalid': [], 'grounded': True} 
+C agent    llm=3 emb=1 t=13.2s cit={'cited': 3, 'valid': 3, 'invalid': [], 'grounded': True} 
+D oneshot  llm=1 emb=0 t=8.88s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+D rag      llm=1 emb=1 t=1.12s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+D agent    llm=4 emb=3 t=28.83s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+E oneshot  llm=1 emb=0 t=12.83s cit={'cited': 0, 'valid': 0, 'invalid': [], 'grounded': False} 
+E rag      llm=1 emb=1 t=0.77s cit={'cited': 1, 'valid': 1, 'invalid': [], 'grounded': True} 
+E agent    llm=3 emb=2 t=5.1s cit={'cited': 1, 'valid': 1, 'invalid': [], 'grounded': True} 
+[exit 0]

@@ -1,0 +1,11 @@
+id,system,rules,cases,boundary_cases,techniques,format_issues,uncovered_rules,duplicates,assumptions,rounds,stop_reason,llm_calls,tokens,seconds
+Q1,team,4,10,4,5,0,0,0,2,2,approved,7,15182,63.28
+Q1,solo,4,11,4,5,0,0,0,3,1,single_call,1,2455,11.57
+Q2,team,4,9,4,4,0,0,0,2,1,approved,4,6563,44.81
+Q2,solo,4,9,4,5,0,0,0,3,1,single_call,1,2222,17.85
+Q3,team,3,8,2,5,0,0,0,2,1,approved,4,5517,11.94
+Q3,solo,3,8,2,5,0,0,0,3,1,single_call,1,2103,30.51
+Q4,team,3,9,2,5,0,0,0,3,1,approved,4,5369,48.68
+Q4,solo,3,9,2,5,0,0,0,3,1,single_call,1,2112,4.51
+Q5,team,3,7,0,3,0,0,0,2,1,approved,5,6328,39.94
+Q5,solo,2,7,2,5,0,0,0,2,1,single_call,1,1783,3.72

@@ -1,0 +1,38 @@
+17:35:55
+1563 MiB, 8188 MiB, 40 %
+17:36:10
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7054 MiB, 8188 MiB, 31 %
+17:36:25
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7078 MiB, 8188 MiB, 98 %
+17:36:40
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7161 MiB, 8188 MiB, 98 %
+17:36:56
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7120 MiB, 8188 MiB, 98 %
+17:37:11
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7145 MiB, 8188 MiB, 98 %
+17:37:26
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7135 MiB, 8188 MiB, 98 %
+17:37:41
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7145 MiB, 8188 MiB, 98 %
+17:37:56
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7160 MiB, 8188 MiB, 98 %
+17:38:11
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7152 MiB, 8188 MiB, 98 %
+17:38:26
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7137 MiB, 8188 MiB, 98 %
+17:38:41
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7135 MiB, 8188 MiB, 97 %
+17:38:56
+qwen3:8b    500a1f067a9f    5.6 GB    100% GPU     4096       llamacpp    4 minutes from now    
+7142 MiB, 8188 MiB, 22 %

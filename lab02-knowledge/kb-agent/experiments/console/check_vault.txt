@@ -1,0 +1,12 @@
+$ uv run python -m kb.check_vault
+vault: /mnt/e/Projects/SHIYP/LB2/kb-vault
+  Компроміси: 4
+  Рішення MedBook: 4
+  Стилі: 4
+  Тактики доступності: 4
+  Тактики продуктивності: 4
+notes: 20, links: 82
+sections: 100, length min/median/max: 43/273/438 chars
+chunks at chunk_chars=1200: 100, length min/median/max: 43/273/438; sections split into several chunks: 0
+OK
+[exit 0]

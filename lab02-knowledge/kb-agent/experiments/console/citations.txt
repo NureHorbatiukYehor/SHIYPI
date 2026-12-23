@@ -1,0 +1,17 @@
+$ uv run python -m eval.citations traces/trace_20261222_124029.json traces/trace_20261222_124205.json traces/trace_20261222_124039.json traces/trace_20261222_124158.json
+traces/trace_20261222_124029.json
+{"cited": 8, "valid": 8, "invalid": [], "grounded": true}
+traces/trace_20261222_124205.json
+{"cited": 0, "valid": 0, "invalid": [], "grounded": false}
+traces/trace_20261222_124039.json
+{"cited": 5, "valid": 5, "invalid": [], "grounded": true}
+traces/trace_20261222_124158.json
+{"cited": 0, "valid": 0, "invalid": [], "grounded": false}
+[exit 0]
+
+$ uv run python -m eval.citations traces/trace_20261222_124613.json traces/trace_20261222_124640.json
+traces/trace_20261222_124613.json
+{"cited": 2, "valid": 2, "invalid": [], "grounded": true}
+traces/trace_20261222_124640.json
+{"cited": 6, "valid": 6, "invalid": [], "grounded": true}
+[exit 0]

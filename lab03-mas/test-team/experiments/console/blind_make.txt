@@ -1,0 +1,2 @@
+$ uv run python -m eval.blind make
+saved: /home/egor/ai-agents/lab03-mas/test-team/eval/blind

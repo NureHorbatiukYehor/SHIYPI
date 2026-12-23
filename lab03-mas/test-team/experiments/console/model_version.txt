@@ -1,0 +1,5 @@
+# direct API check: requested model vs model_version in the response
+Tue Dec 22 14:37:00 UTC 2026
+requested gemini-2.5-flash -> model_version gemini-3.5-flash-lite
+requested gemini-2.5-flash -> model_version gemini-3.5-flash-lite
+models.get: models/gemini-2.5-flash 001 Gemini 2.5 Flash | Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.

@@ -1,0 +1,12 @@
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv run python --version
+Python 3.12.16
+
+$ agents-cli --version
+agents-cli, version 1.18.1
+
+$ uv run python -c "import importlib.metadata as m; print('google-adk', m.version('google-adk'))"
+google-adk 2.17.1
+

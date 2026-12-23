@@ -1,0 +1,10 @@
+{
+ "sources": {
+  "ADR-003 Нагадування через чергу#Як обробник переживає відмову SMS-шлюзу": "Рішення MedBook/ADR-003 Нагадування через чергу.md",
+  "Circuit Breaker#Які стани має Circuit Breaker": "Тактики доступності/Circuit Breaker.md",
+  "Circuit Breaker#Circuit Breaker": "Тактики доступності/Circuit Breaker.md",
+  "Circuit Breaker#Що повертати, коли запобіжник відкритий": "Тактики доступності/Circuit Breaker.md"
+ },
+ "invalid": [],
+ "tool_calls": 1
+}

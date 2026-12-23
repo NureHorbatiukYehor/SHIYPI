@@ -1,0 +1,5 @@
+$ PowerShell on Windows: Test-Path for Obsidian.exe (LOCALAPPDATA, ProgramFiles), uninstall registry, %APPDATA%\obsidian\obsidian.json, obsidian:// handler
+Obsidian installed on Windows: no
+obsidian.json lists kb-vault: no (obsidian.json does not exist)
+obsidian:// link handler registered: no
+Vault path: E:\Projects\SHIYP\LB2\kb-vault (folder exists)

@@ -1,0 +1,31 @@
+{
+  "goal": "Як пов'язані OCP, LSP і DIP?",
+  "stop_reason": "max_steps",
+  "steps": 2,
+  "llm_calls": 2,
+  "actions": 2,
+  "seconds": 2.6,
+  "final_answer": "Агент зупинився: вичерпано ліміт кроків (2) без фінальної відповіді.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "lookup_principle",
+      "arguments": {
+        "name": "ocp"
+      },
+      "decision_summary": "Потрібна інформація про OCP для аналізу його зв'язку з LSP та DIP.",
+      "observation": "ocp: Open/Closed Principle (принцип відкритості/закритості): програмні сутності мають бути відкритими для розширення, але закритими для модифікації. Сформульований Б. Мейєром у 1988 році [3]; Р. Мартін реалізує його через абстракції та поліморфізм, щоб нова поведінка додавалася новим кодом без зміни наявного [1].",
+      "seconds": 0.59
+    },
+    {
+      "step": 2,
+      "action": "lookup_principle",
+      "arguments": {
+        "name": "lsp"
+      },
+      "decision_summary": "Need verified information about LSP to explain its relation with OCP and DIP.",
+      "observation": "lsp: Liskov Substitution Principle (принцип підстановки Лісков): об'єкти підтипу мають заміняти об'єкти базового типу без порушення коректності програми [1]. За Лісков і Вінг (1994), підтип не може посилювати передумови, послаблювати постумови і має зберігати інваріанти базового типу [4].",
+      "seconds": 2.01
+    }
+  ]
+}

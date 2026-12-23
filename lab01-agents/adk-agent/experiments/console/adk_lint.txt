@@ -1,0 +1,10 @@
+  ▸ uv sync --dev --extra lint
+Resolved 281 packages in 1ms
+Checked 214 packages in 2ms
+  ▸ uv run ruff check .
+All checks passed!
+  ▸ uv run ruff format . --check
+15 files already formatted
+  ▸ uv run codespell
+  ▸ uv run ty check .
+All checks passed!

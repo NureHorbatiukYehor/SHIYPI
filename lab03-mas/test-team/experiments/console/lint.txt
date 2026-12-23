@@ -1,0 +1,11 @@
+$ agents-cli lint
+  ▸ uv sync --dev --extra lint
+Resolved 183 packages in 1ms
+Checked 131 packages in 2ms
+  ▸ uv run ruff check .
+All checks passed!
+  ▸ uv run ruff format . --check
+26 files already formatted
+  ▸ uv run codespell
+  ▸ uv run ty check .
+All checks passed!
